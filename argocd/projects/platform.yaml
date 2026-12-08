@@ -1,0 +1,17 @@
+# The platform team's AppProject. Platform apps may create cluster-scoped
+# resources such as Namespaces and Gateways; team projects may not.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: Platform team. Cluster-wide building blocks.
+  sourceRepos:
+    - https://github.com/jdeserickdev/fincore-gitops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

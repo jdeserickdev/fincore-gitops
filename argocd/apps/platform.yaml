@@ -1,0 +1,19 @@
+# Applies the platform/ folder. Self-heal is on: if anyone changes a
+# platform object by hand, Argo CD puts it back within seconds.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/jdeserickdev/fincore-gitops.git
+    targetRevision: main
+    path: platform
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

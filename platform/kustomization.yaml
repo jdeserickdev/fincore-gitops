@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Everything the platform team runs in the cluster is listed here.
+# If a file isn't listed, it isn't applied. CI (FIN-305) renders this
+# folder on every pull request so a missing entry is caught before merge.
+resources:
+  - platform-system.yaml
